@@ -1,4 +1,3 @@
-### Installation and Configuration
 The easiest way to use data driven resources with this library is to install the NuGet
 package into an ASP.NET application.
 
