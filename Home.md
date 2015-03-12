@@ -6,5 +6,6 @@ Welcome [Westwind.Globalization](../) Documentation
 * [JavaScript Resources Handler](JavaScript-Resource-Handler---Serve-JavaScript-Resources-from-the-Server)
 * [Non-SQL Server Provider Configuration](Non-SQL-Server-Provider-Configuration)
 * [Model Validation Message Configuration](Model-Validation-Message-for-ASP.NET-and-EntityFramework)
+* [Creating Strongly Typed Resources from Db Resources](Creating-Strongly-Typed-Resources-from-Db-Resources)
 
 ### FAQ
