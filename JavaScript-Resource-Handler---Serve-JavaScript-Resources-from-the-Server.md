@@ -1,8 +1,6 @@
-Localization doesn't stop with server templates - if you're building applications
-that include JavaScript logic it's likely that you also need to access resources
-on the client that are localized. This library provides a JavaScript Resource 
-HttpHandler that can serve resources in the proper localized locale to your
-client application.
+If you're building applications that include JavaScript logic it's likely that you also need to access localized resources on the client. This library provides a JavaScript Resource HttpHandler that can serve resources in the proper localized locale to your client application.
+
+The resource handler allows you to specify which resources to serve and which locale - or auto-detected locale - to serve the data to your JavaScript client application.
 
 #### Configuration
 To configure the Resource Handler it has to be registered in web.config as follows:
