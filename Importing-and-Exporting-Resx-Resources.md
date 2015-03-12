@@ -1,0 +1,1 @@
+This library allows for importing existing Resx resources into the database and then after you've created and localized your data, exporting the database resources optionally back into Resx resources.
