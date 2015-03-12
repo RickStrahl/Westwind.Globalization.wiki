@@ -1,5 +1,4 @@
-# Documentation and FAQ
-Welcome to the documentation wiki for [Westwind.Globalization](../).
+Welcome [Westwind.Globalization](../) Documentation
 
 ### Documentation
 * [Installation and Configuration](Installation-and-Configuration)
