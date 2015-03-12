@@ -1,4 +1,4 @@
-In order to do automatic localization based on a browser's language used you can
+In order to do automatic localization based on a browser's language used, you can
 sniff the browser's default language and set the UiCulture in the Begin_Request 
 handler of your ASP.NET application class. A helper method to provide this 
 functionality automatically is provided.
