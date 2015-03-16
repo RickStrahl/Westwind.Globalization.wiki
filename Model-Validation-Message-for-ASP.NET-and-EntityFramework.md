@@ -3,11 +3,10 @@ ASP.NET and Entity Framework support model validation and you can also use the d
 To do this:
 
 * Open the Localization Administration form 
-* Use *Export Class* to export create a class
-* Or: Use *Export to Resx* to export Resx files (in Project mode)<br/>
-then make sure to enable the strong type generation on the Resx and choose *Public class*
+* Use *Export Class* to export create strongly typed classes from each ResourceSet
+* **Or:** Use *Export to Resx* to export Resx files (in Project mode), then make sure to enable the strong type generation on the Resx and choose *Public class* .
 
-Once you've done this you can create your validation classes like you always would:
+Once either of these has been done, you have strongly typed resources classes that you can use as your Validation ErrorMessageResourceName (the ResourceId) and Type:
 
 ```c#
 public class ViewModelWithLocalizedAttributes
