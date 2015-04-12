@@ -1,4 +1,3 @@
-# Interactive Resource Editing
 Westwind.Globalization supports resource editing by providing optional links in pages to link directly to the referenced resources in the Web based resource editor. Essentially resource icons are added all HTML elements that include a [data-resource-id] element, which in turn highlights the specified element with a clickable icon, that when clicked opens the localization admin form with the specified resource highlighted:
 
 ![Resource Edit View adds clickable icons](images/ResourceEditingIcons.png)
