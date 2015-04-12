@@ -1,0 +1,113 @@
+# Interactive Resource Editing
+Westwind.Globalization supports resource editing by providing optional links in pages to link directly to the referenced resources in the Web based resource editor. Essentially resource icons are added all HTML elements that include a [data-resource-id] element, which in turn highlights the specified element with a clickable icon, that when clicked opens the localization admin form with the specified resource highlighted:
+
+![Resource Edit View adds clickable icons](images/ResourceEditingIcons.png)
+
+When you click any of the red flags, a new window opens with the resource editor pre-set on the selected resource if one is matched.
+
+### How it works
+This resource editing mechanism is based on a client side JavaScript implementation that checks for specific attributes on DOM elements and then injects icons into the HTML document to provide clickable links that open the Resource Editor with the selected resources active. 
+
+#### Attribute based Resource Identification
+The icons are attached to HTML elements that have a specific `data-resource-id` attribute. In addition a `data-resource-set` attribute has to exist to identify the resource set, either on the same HTML element or at an element along the parent DOM tree.
+
+On typical pages you'll have a set up like this:
+
+```html
+<body data-resource-set="LocalizationForm">
+   <div class="page-title" 
+        data-resource-id="PageTitle">
+     @DbRes.T("PageTitle")
+   </div>
+
+   <-- if you have non-wrapped text you can add a <span> tag -->
+   <span data-resource-id="HelloWorld">@Resources.HelloWorld</span>
+</body> 
+```
+
+The `data-resource-id` attribute can be attached to any element. In the example above the first element is already wrapped into a `<div>` tag and so I can simply attach the attribute to the parent. In the second example the text originally was just plain free standing text without any wrapping element - I added a `<span>` tag around the element to allow attaching of the `data-resource-id` attribute.
+
+Since the logic is based on pure HTML and JavaScript, this mechanism works with any server side as well as any client side technology. Above I'm using `DbRes.T()` and strongly typed resources. You could also use this approach in WebForms pages (although in WebForms you can arguably use controls and meta-resource tags more easily).
+
+For client side code the usage is still the same. For example the following uses AngularJs binding expressions and the usage of the attributes is identical:
+
+```html
+<li>
+    <a ng-show="view.resourceSets && view.resourceSets.length > 0"
+        data-toggle="modal" data-target="#CreateClassDialog"
+        title="{{view.resources.CreateClass_Title}}"
+        data-resource-id="CreateClass">
+        <i class="fa fa-code" style="font-weight: bold;"></i> {{::view.dbRes('CreateClass')}}
+    </a>
+</li>
+<li>
+    <a ng-show="view.resourceSets && view.resourceSets.length > 0"
+        ng-click="view.onReloadResourcesClick()"
+        title="{{view.dbRes('ReloadResources_Title')}}"
+        data-resource-id="ReloadResources">
+        <i class="fa fa-refresh"></i> {{::view.dbRes('ReloadResources')}}
+    </a>
+</li>
+```
+
+Again notice the `data-resource-id` attributes in both of the elements.
+
+As you can see this approach requires an extra attribute to be added to map the resource id to a clickable icon.
+
+### Setting up the JavaScript
+In order to get the resource icons to load you need to load the following JavaScript library:
+
+```html
+<script src="scripts/ww.resourceEditor.js"></script>
+```
+
+Then when you're read to load the editing icons:
+
+```javascript
+ww.resourceEditor.showResourceIcons({ adminUrl: "./" });
+```
+
+You have to provide an adminUrl which defaults to `./localizationAdmin/` which assumes the root of the project with the localization admin form in its default folder. Once you run the above commands the resource editing icons start showing up.
+
+When you want to hide the icons you can use:
+
+```javascript
+ww.resourceEditor.removeResourceIcons();
+```
+You can also check whether the icons are visible with:
+
+
+```javascript
+ww.resourceEditor.isResourceEditingEnabled();
+```
+
+You'll also need some CSS that determines how any editable icons display. FontAwesome is used for the flag icon, but you can change that if you're not using FontAwesome already.
+
+```html
+<link href="./LocalizationAdmin/bower_components/fontawesome/css/font-awesome.min.css"
+      rel="stylesheet"/>
+
+<style>
+.resource-editor-icon, .resource-editor-icon:hover,  .resource-editor-icon:visited {
+    position: absolute;
+    display: inline;
+    height: 13px;
+    width: 13px;     
+    text-decoration: none;
+    zIndex: 999999;
+    opacity: 0.65;
+    margin: -14px 0 0 -2px;
+    cursor: pointer;
+}
+.resource-editor-icon:hover {
+    opacity: 1;         
+}
+.resource-editor-icon:before {
+    font-family: fontawesome;
+        content: "\f024"; /* flag */
+        font-size: 9pt;
+        color: red;
+}
+</style>
+```
+
