@@ -7,5 +7,6 @@ Welcome [Westwind.Globalization](../) Documentation
 * [Non-SQL Server Provider Configuration](Non-SQL-Server-Provider-Configuration)
 * [Model Validation Message Configuration](Model-Validation-Message-for-ASP.NET-and-EntityFramework)
 * [Creating Strongly Typed Resources from Db Resources](Creating-Strongly-Typed-Resources-from-Db-Resources)
+* [Source Page Resource Editing](ResourceEditing)
 
 ### FAQ
