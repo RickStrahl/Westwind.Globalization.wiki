@@ -148,6 +148,7 @@ The actual rendered runtime HTML for one of the icons and it's host element look
     <i class="fa fa-plus"></i> Add
 </button>
 ```
+Why a `<res-edit>` tag? I used a custom tag name to avoid any CSS bleed issues with links or div tags. I had originally used an anchor tag, but I ran into formatting problems as CSS formatting for links would affect the rendering. Using a custom tag minimizes - but doesn't entirely remove - these problems.
 
 ### Enabling/Disabling Edit Mode
 In typical applications you'll want to provide resource edit links only in special admin modes and even then only when you explicitly decide to edit resources. Otherwise the icons just get in the way.
