@@ -80,6 +80,23 @@ You can also check whether the icons are visible with:
 ww.resourceEditor.isResourceEditingEnabled();
 ```
 
+
+Inside of the LocalizationAdmin form I enable and disable resource editing with two menu options which are alternately displayed or hidden depending on the state of a view variable in the AngularJs mode.
+
+Here's what the click code that is called from either of those buttons looks like to enable and disabling resource editing:
+
+```javascript
+vm.showResourceIcons = function () {
+    vm.resourceEditMode = !vm.resourceEditMode;
+    if (vm.resourceEditMode)
+        ww.resourceEditor.showResourceIcons({ adminUrl: "./" });
+    else
+        ww.resourceEditor.removeResourceIcons();
+};
+```
+
+#### CSS and FontAwesome Setup
+
 You'll also need some CSS that determines how any editable icons display. FontAwesome is used for the flag icon, but you can change that if you're not using FontAwesome already.
 
 ```html
@@ -108,5 +125,26 @@ You'll also need some CSS that determines how any editable icons display. FontAw
         color: red;
 }
 </style>
+```
+
+### What gets generated
+Behind the scenes this library runs through the document and essentially injects DOM elements into the page that represent the icons. The icons are overlaid ontop of the existing DOM element as a small semi-transparent icon that is clickable.
+
+The actual rendered runtime HTML for one of the icons and it's host element looks like this:
+```html
+<!-- injected element -->
+<res-edit class="resource-editor-icon" 
+          target="resourceEditor" 
+          title="Edit resource" 
+          onclick="window.open('./?ResourceSet=LocalizationForm&amp;ResourceId=Add','resourceEdit')" 
+          style="top: 0px; left: 0px;"></res-edit>
+
+ <!-- original element -->
+ <button class="btn btn-sm btn-default ng-binding" 
+         title="Add new ResourceSet" 
+         ng-click="view.onAddResourceClick()" 
+         data-resource-id="Add">
+    <i class="fa fa-plus"></i> Add
+</button>
 ```
 
