@@ -1,8 +1,83 @@
-Westwind.Globalization supports resource editing by providing optional links in pages to link directly to the referenced resources in the Web based resource editor. Essentially resource icons are added to all HTML elements that include a [data-resource-id] element, which in turn highlights the specified element with a clickable icon, that when clicked opens the localization admin form with the specified resource highlighted:
+Westwind.Globalization supports resource editing on source HTML pages by providing optional links in these pages to link directly to the referenced resources in the Web based resource editor. Essentially resource icons are added to all HTML elements that include a `data-resource-id` element, which in turn highlights the specified element with a clickable icon, that when clicked opens the localization admin form with the specified resource highlighted:
 
 ![Resource Edit View adds clickable icons](images/ResourceEditingIcons.png)
 
 When you click any of the red flags, a new window opens with the resource editor pre-set on the selected resource if one is matched.
+
+### Usage
+To mark elements in your Web Page for editing you need to mark them up with two supported elements:
+
+* **data-resource-id**
+The specific resource id of the element to link to. This attribute needs to be attached to any element that is associated with the resource.
+
+* **data-resource-set**
+The resource set that that resource belongs to. This can be declared on the same element as the Id or anywhere in the parent element hierarchy. The library searches up the tree to the nearest resource-set reference found. 
+
+In practice you typically declare the resource set at the `<body>` or some view level top level element and resource ids for each element to display. Here's what this might look like:
+
+```html
+<body data-resource-set="LocalizationForm">
+   <div class="page-title" 
+        data-resource-id="PageTitle">
+     @DbRes.T("PageTitle")
+   </div>
+
+   <-- if you have non-wrapped text you can add a <span> tag -->
+   <span data-resource-id="HelloWorld">@Resources.HelloWorld</span>
+</body> 
+```
+
+##### Enabling Resource Links
+In order to get the resource icons to load you need to load the following JavaScript library:
+
+```html
+<script src="localizationAdmin/scripts/ww.resourceEditor.js"></script>
+```
+
+When you're ready to load the editing icons:
+
+```javascript
+ww.resourceEditor.showResourceIcons({ adminUrl: "./" });
+```
+
+You have to provide an adminUrl which points at the resource editor and defaults to `./localizationAdmin/`. This assumes the root of the project with the localization admin form in its default folder. Once you run the above commands the resource editing icons start showing up.
+
+When you want to hide the icons you can use:
+
+```javascript
+ww.resourceEditor.removeResourceIcons();
+```
+
+##### CSS and FontAwesome
+You'll also need some CSS that determines how any editable icons display. FontAwesome is used for the flag icon, but you can change that if you're not using FontAwesome already.
+
+```html
+<link href="./LocalizationAdmin/bower_components/fontawesome/css/font-awesome.min.css"
+      rel="stylesheet"/>
+
+<style>
+.resource-editor-icon, .resource-editor-icon:hover,  .resource-editor-icon:visited {
+    position: absolute;
+    display: inline;
+    height: 13px;
+    width: 13px;     
+    text-decoration: none;
+    zIndex: 999999;
+    opacity: 0.65;
+    margin: -14px 0 0 -2px;
+    cursor: pointer;
+}
+.resource-editor-icon:hover {
+    opacity: 1;         
+}
+.resource-editor-icon:before {
+    font-family: fontawesome;
+        content: "\f024"; /* flag */
+        font-size: 9pt;
+        color: red;
+}
+</style>
+```
 
 ### How it works
 This resource editing mechanism is based on a client side JavaScript implementation that checks for specific attributes on DOM elements and then injects icons into the HTML document to provide clickable links that open the Resource Editor with the selected resources active. 
@@ -53,80 +128,6 @@ Again notice the `data-resource-id` attributes in both of the elements.
 
 As you can see this approach requires an extra attribute to be added to map the resource id to a clickable icon.
 
-### Setting up the JavaScript
-In order to get the resource icons to load you need to load the following JavaScript library:
-
-```html
-<script src="scripts/ww.resourceEditor.js"></script>
-```
-
-Then when you're read to load the editing icons:
-
-```javascript
-ww.resourceEditor.showResourceIcons({ adminUrl: "./" });
-```
-
-You have to provide an adminUrl which defaults to `./localizationAdmin/` which assumes the root of the project with the localization admin form in its default folder. Once you run the above commands the resource editing icons start showing up.
-
-When you want to hide the icons you can use:
-
-```javascript
-ww.resourceEditor.removeResourceIcons();
-```
-You can also check whether the icons are visible with:
-
-
-```javascript
-ww.resourceEditor.isResourceEditingEnabled();
-```
-
-
-Inside of the LocalizationAdmin form I enable and disable resource editing with two menu options which are alternately displayed or hidden depending on the state of a view variable in the AngularJs mode.
-
-Here's what the click code that is called from either of those buttons looks like to enable and disabling resource editing:
-
-```javascript
-vm.showResourceIcons = function () {
-    vm.resourceEditMode = !vm.resourceEditMode;
-    if (vm.resourceEditMode)
-        ww.resourceEditor.showResourceIcons({ adminUrl: "./" });
-    else
-        ww.resourceEditor.removeResourceIcons();
-};
-```
-
-#### CSS and FontAwesome Setup
-
-You'll also need some CSS that determines how any editable icons display. FontAwesome is used for the flag icon, but you can change that if you're not using FontAwesome already.
-
-```html
-<link href="./LocalizationAdmin/bower_components/fontawesome/css/font-awesome.min.css"
-      rel="stylesheet"/>
-
-<style>
-.resource-editor-icon, .resource-editor-icon:hover,  .resource-editor-icon:visited {
-    position: absolute;
-    display: inline;
-    height: 13px;
-    width: 13px;     
-    text-decoration: none;
-    zIndex: 999999;
-    opacity: 0.65;
-    margin: -14px 0 0 -2px;
-    cursor: pointer;
-}
-.resource-editor-icon:hover {
-    opacity: 1;         
-}
-.resource-editor-icon:before {
-    font-family: fontawesome;
-        content: "\f024"; /* flag */
-        font-size: 9pt;
-        color: red;
-}
-</style>
-```
-
 ### What gets generated
 Behind the scenes this library runs through the document and essentially injects DOM elements into the page that represent the icons. The icons are overlaid ontop of the existing DOM element as a small semi-transparent icon that is clickable.
 
@@ -148,3 +149,23 @@ The actual rendered runtime HTML for one of the icons and it's host element look
 </button>
 ```
 
+### Enabling/Disabling Edit Mode
+In typical applications you'll want to provide resource edit links only in special admin modes and even then only when you explicitly decide to edit resources. Otherwise the icons just get in the way.
+
+For this reason the icons are not visible by default and you have to explicitly call the ShowResourceIcons function.
+
+Inside of the LocalizationAdmin form I enable and disable resource editing with two menu options which are alternately displayed or hidden depending on the state of a view variable in the AngularJs model.
+
+Here's what the click code that is called from either of those buttons looks like to enable and disabling resource editing:
+
+```javascript
+vm.showResourceIcons = function () {
+    vm.resourceEditMode = !vm.resourceEditMode;
+    if (vm.resourceEditMode)
+        ww.resourceEditor.showResourceIcons({ adminUrl: "./" });
+    else
+        ww.resourceEditor.removeResourceIcons();
+};
+```
+
+You can check out this behavior in the actual Localization Admin form which is localizable and then links to itself in edit mode.
