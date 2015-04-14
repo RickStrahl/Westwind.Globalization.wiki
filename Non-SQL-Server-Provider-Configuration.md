@@ -26,7 +26,7 @@ DbResourceConfiguration.Current.DbResourceDataManagerType = typeof(DbResourceSql
 
 
 ### Sql Server Compact
-*add NuGet Package: **Microsoft.SqlServer.Compact***
+*add NuGet Package: **Microsoft.SqlServer.Compact** *
 
 ```c#
 DbResourceConfiguration.Current.DbResourceDataManagerType = typeof(DbResourceSqlServerCeDataManager);
