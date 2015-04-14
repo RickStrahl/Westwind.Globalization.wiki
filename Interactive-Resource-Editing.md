@@ -5,15 +5,15 @@ Westwind.Globalization supports resource editing on source HTML pages by providi
 This is the Web Resource Editor with Resource Editing Links enabled (how meta of me, huh?). When you click any of the red flags, a new window opens with another copy of the Resource Editor (and no edit flags) pre-set on the selected resource if one is matched. In effect if you have the right markup in the page any HTML page can be made to link to the resource editor.
 
 ### Usage
-To mark elements in your Web Page for editing you need to mark them up with two supported elements:
+To mark elements in your Web Page for editing you need to mark them up with two supported attributes:
 
 * **data-resource-id**<br/>
 The specific resource id of the element to link to. This attribute needs to be attached to any element that is associated with the resource.
 
 * **data-resource-set**<br/>
-The resource set that that resource belongs to. This can be declared on the same element as the Id or anywhere in the parent element hierarchy. The library searches up the tree to the nearest resource-set reference found. 
+The resource set that that the resource belongs to. This can be declared on the actual element or anywhere in the parent element hierarchy. The library searches up the tree to find the nearest data-resource-set attribute and uses its value. 
 
-In practice you typically declare the resource set at the `<body>` or some view level top level element and resource ids for each element to display. Here's what this might look like:
+In practice you typically declare the resource set at the `<body>` or some wrapper 'view-level' element and resource ids for each element to display. Here's what this might look like:
 
 ```html
 <body data-resource-set="LocalizationForm">
