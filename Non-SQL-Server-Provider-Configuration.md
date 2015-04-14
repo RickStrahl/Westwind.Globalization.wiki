@@ -1,4 +1,4 @@
-By default the resource providers and manager use SQL Server to hold the database resources. If you don't do any custom configuration in code to specify the Configuration.DbResourceDataManagerType you'll get the Sql Server provider/manager. 
+By default the resource providers and manager use **SQL Server** to hold the database resources. If you don't do any custom configuration in code to specify the Configuration.DbResourceDataManagerType you'll get the Sql Server provider/manager. 
 
 However, all of the following providers are supported:
 
@@ -12,7 +12,7 @@ As mentioned previously there is very little database access that actually happe
 To use a provider other than Sql Server you need to do the following:
 
 * Add the appropriate Westwind.Globalization.<DataBase> assembly/NuGet Package
-* Specify the Configuration.DbResourceDbD
+* Specify the Configuration.DbResourceDataManagerType
  
 ### Sql Server
 *no additional package needed*
@@ -26,7 +26,7 @@ DbResourceConfiguration.Current.DbResourceDataManagerType = typeof(DbResourceSql
 
 
 ### Sql Server Compact
-*add NuGet Package:* **Westwind.Globalization.SqlServerCe**
+*add NuGet Package: **Microsoft.SqlServer.Compact***
 
 ```c#
 DbResourceConfiguration.Current.DbResourceDataManagerType = typeof(DbResourceSqlServerCeDataManager);
@@ -36,7 +36,7 @@ DbResourceConfiguration.Current.DbResourceDataManagerType = typeof(DbResourceSql
 	<add name="Localizations" connectionString="server=.;database=localizations;integrated security=true;" providerName="System.Data.SqlClient" />
 
 ### MySql
-*add NuGet Package: Westwind.Globalization.MySql*
+*add NuGet Package: **MySql.Data***
 ```c#
 DbResourceConfiguration.Current.DbResourceDataManagerType = typeof (DbResourceMySqlDataManager);
 ```
@@ -46,7 +46,7 @@ DbResourceConfiguration.Current.DbResourceDataManagerType = typeof (DbResourceMy
 
 
 ### SqLite
-*add NuGet Package: Westwind.Globalization.SqLite*
+*add NuGet Package: **System.Data.SQLite.Core*** 
 ```c#
 DbResourceConfiguration.Current.DbResourceDataManagerType = typeof(DbResourceSqLiteDataManager);
 ```  
