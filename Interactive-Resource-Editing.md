@@ -49,7 +49,7 @@ ww.resourceEditor.removeResourceIcons();
 ```
 
 ##### CSS and FontAwesome
-You'll also need some CSS that determines how any editable icons display. FontAwesome is used for the flag icon, but you can change that if you're not using FontAwesome already.
+You'll also need some CSS that determines how any editable icons display. FontAwesome is used for the flag icon, but you can change that by modifying the `.resource-editor-icon` style, if you're not using FontAwesome already.
 
 ```html
 <link href="./LocalizationAdmin/bower_components/fontawesome/css/font-awesome.min.css"
@@ -80,7 +80,7 @@ You'll also need some CSS that determines how any editable icons display. FontAw
 ```
 
 ### How it works
-This resource editing mechanism is based on a client side JavaScript implementation that checks for specific attributes on DOM elements and then injects icons into the HTML document to provide clickable links that open the Resource Editor with the selected resources active. 
+This resource editing mechanism is based on a client side JavaScript implementation that checks for specific attributes on DOM elements and then injects icon overlays into the HTML document to provide clickable links that open the Resource Editor with the selected resources active. 
 
 #### Attribute based Resource Identification
 The icons are attached to HTML elements that have a specific `data-resource-id` attribute. In addition a `data-resource-set` attribute has to exist to identify the resource set, either on the same HTML element or at an element along the parent DOM tree.
