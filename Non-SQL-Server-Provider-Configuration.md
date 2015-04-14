@@ -26,7 +26,7 @@ DbResourceConfiguration.Current.DbResourceDataManagerType = typeof(DbResourceSql
 
 
 ### Sql Server Compact
-*add NuGet Package: **Microsoft.SqlServer.Compact** *
+*add NuGet Package:* **Microsoft.SqlServer.Compact**
 
 ```c#
 DbResourceConfiguration.Current.DbResourceDataManagerType = typeof(DbResourceSqlServerCeDataManager);
@@ -36,7 +36,7 @@ DbResourceConfiguration.Current.DbResourceDataManagerType = typeof(DbResourceSql
 	<add name="Localizations" connectionString="server=.;database=localizations;integrated security=true;" providerName="System.Data.SqlClient" />
 
 ### MySql
-*add NuGet Package: **MySql.Data***
+*add NuGet Package:* **MySql.Data**
 ```c#
 DbResourceConfiguration.Current.DbResourceDataManagerType = typeof (DbResourceMySqlDataManager);
 ```
@@ -46,7 +46,7 @@ DbResourceConfiguration.Current.DbResourceDataManagerType = typeof (DbResourceMy
 
 
 ### SqLite
-*add NuGet Package: **System.Data.SQLite.Core*** 
+*add NuGet Package:* **System.Data.SQLite.Core**
 ```c#
 DbResourceConfiguration.Current.DbResourceDataManagerType = typeof(DbResourceSqLiteDataManager);
 ```  
