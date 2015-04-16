@@ -8,5 +8,6 @@ Welcome [Westwind.Globalization](../) Documentation
 * [Model Validation Message Configuration](Model-Validation-Message-for-ASP.NET-and-EntityFramework)
 * [Creating Strongly Typed Resources from Db Resources](Creating-Strongly-Typed-Resources-from-Db-Resources)
 * [Interactive Resource Editing on Source Pages](Interactive-Resource-Editing)
+* [Interactive Resource Editing with WebForms](Interactive-Resource-Editing-with-WebForms)
 
 ### FAQ
