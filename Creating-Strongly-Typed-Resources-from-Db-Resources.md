@@ -16,10 +16,12 @@ Here's what generated resources look like:
 ```C#
 namespace WebApplication1
 {
-    public class GeneratedResourceSettings
+    public static class GeneratedResourceSettings
     {
         // You can change the ResourceAccess Mode globally in Application_Start        
-        public static ResourceAccessMode ResourceAccessMode = ResourceAccessMode.AspNetResourceProvider;
+        // Options: AspNetResourceProvider, DbResourceManager, Resx
+        public static ResourceAccessMode ResourceAccessMode = 
+                      ResourceAccessMode.AspNetResourceProvider;  
     }
 
     public class Resources
@@ -44,7 +46,8 @@ namespace WebApplication1
 	    {
 		    get
 		    {
-			    return GeneratedResourceHelper.GetResourceString("Resources","NameIsRequired",
+			    return GeneratedResourceHelper.GetResourceString("Resources",
+                                            "NameIsRequired",
                                             ResourceManager,
                                             GeneratedResourceSettings.ResourceAccessMode);
 		    }
@@ -84,9 +87,10 @@ namespace WebApplication1
 	    {
 		    get
 		    {
-			    return (System.Drawing.Bitmap) GeneratedResourceHelper.GetResourceObject("Resources",
-                                    "FlagPng",ResourceManager,
-                                    GeneratedResourceSettings.ResourceAccessMode);
+			    return (System.Drawing.Bitmap) 
+                                   GeneratedResourceHelper.GetResourceObject("Resources",
+                                       "FlagPng",ResourceManager,
+                                       GeneratedResourceSettings.ResourceAccessMode);
 		    }
 	    }
     }
