@@ -13,7 +13,7 @@ The specific resource id of the element to link to. This attribute needs to be a
 * **data-resource-set**<br/>
 The resource set that that the resource belongs to. This can be declared on the actual element or anywhere in the parent element hierarchy. The library searches up the tree to find the nearest data-resource-set attribute and uses its value. 
 
-In practice you typically declare the resource set at the `<body>` or some wrapper 'view-level' element and resource ids for each element to display. Here's what this might look like in an ASP.NET MVC based view:
+In practice you typically declare `data-resource-set` at the `<body>` or some wrapper 'view-level' element and `data-resource-id` on each element to display the icon on. Here's what this might look like in an ASP.NET MVC based view:
 
 ```html
 <body data-resource-set="LocalizationForm">
@@ -51,7 +51,6 @@ For example the Resource Editor Form doesn't use server side HTML at all but rat
 In this example, the database resources are fed to JavaScript using [strongly typed resources from the JavaScriptResourceHandler](Creating-Strongly-Typed-Resources-from-Db-Resources) and it works just as well for these resources as long as the id's correlate to the database resource ids.
 
 ##### Enabling Resource Links
-
 In order to get the resource icons to load you need to load ww.resourceEditor.js library. The library has a dependency on jQuery so you first need to load jQuery if your application doesn't already load it. You can use a CDN link or your local copy, or use the copy provided by the LocalizationAdmin application:
 
 ```html
@@ -64,15 +63,15 @@ Next add the actual *ww.resourceEditor.js* script:
 <script src="localizationAdmin/scripts/ww.resourceEditor.js"></script>
 ```
 
-When you're ready to actually display the editing icons make a call to *showResourceIcons()*:
+When you're ready to actually display the editing icons make a call to `showResourceIcons()`:
 
 ```javascript
 ww.resourceEditor.showResourceIcons({ adminUrl: "./LocalizationAdmin/" });
 ```
 
-You have to provide an adminUrl which points at the resource editor and defaults to `./LocalizationAdmin/`. This URL is used to generate the target links when you click on the resource links. The URL is appended with query string values for `ResourceSet`,`ResourceId` and `Content` which are used to look up or add new resources to the Web Resource Editor.
+You have to provide an adminUrl which points at the resource editor and defaults to `./LocalizationAdmin/`. This URL is used to generate the target links when you click on the resource links. The URL is appended with query string values for `ResourceSet`,`ResourceId` and `Content` which are used to look up or add new resources to the Web Resource Editor. Content is used if a resource cannot be found and is passed using the inner text of the control that `data-resource-id` is bound to as long as it doesn't exceed 500 characters (due to URL length limitations).
 
-When you want to hide the icons you can use:
+When you want to hide the icons to turn off editing, you can use:
 
 ```javascript
 ww.resourceEditor.removeResourceIcons();
@@ -188,7 +187,7 @@ The actual rendered runtime HTML for one of the icons and it's host element look
     <i class="fa fa-plus"></i> Add
 </button>
 ```
-Why a `<res-edit>` tag? I used a custom tag name to avoid any CSS bleed issues with links or div tags. I had originally used an anchor tag, but I ran into formatting problems as CSS formatting for links would affect the rendering. Using a custom tag minimizes - but doesn't entirely remove - these problems.
+Why a `<res-edit>` tag? I used a custom tag name to avoid any CSS bleed issues with links or div tags. I had originally used an anchor tag, but I ran into formatting problems as CSS formatting for links would affect the rendering. Using a custom tag minimizes - but doesn't entirely remove - these problems. The CSS uses absolute positioning with a high zIndex value and opacity to overlay existing content so the impact of the icons should be minimal.
 
 ### Enabling/Disabling Edit Mode
 In typical applications you'll want to provide resource edit links only in special admin modes and even then only when you explicitly decide to edit resources. Otherwise the icons just get in the way, as well as causing overhead in their generation into the page.
@@ -200,8 +199,12 @@ For example, in the LocalizationAdmin edit form I enable and disable resource ed
 Here's what the click code that is called from either of those buttons looks like to enable and disabling resource editing:
 
 ```javascript
+// initial state
+vm.showResourceIcons = false;
+
+// toggle handler from menu option or button typically
 vm.showResourceIcons = function () {
-    vm.resourceEditMode = !vm.resourceEditMode;
+    vm.resourceEditMode = !vm.resourceEditMode;  // toggle mode
     if (vm.resourceEditMode)
         ww.resourceEditor.showResourceIcons({ adminUrl: "./" });
     else
@@ -217,7 +220,6 @@ Resource editing with linkable resources is very useful in dynamic applications 
 
 ## Related Resources
 
-Please also see:
-
 * **[Interactive Resource Editing with WebForms](Interactive-Resource-Editing-with-WebForms)**<br/>
 for more information on how you can automate generation of the data-resource-id tags without explicitly having to enter the attributes.
+* **[Server Side Resources for JavaScript with JavaScriptResourceHandler](Creating-Strongly-Typed-Resources-from-Db-Resources)
