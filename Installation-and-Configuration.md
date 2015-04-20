@@ -2,7 +2,7 @@ The easiest way to use data driven resources with this library is to install the
 package into an ASP.NET application.
 
 ```
-pm> Install-Package Westwind.Globalization
+pm> Install-Package Westwind.Globalization.Web -pre
 ```
 
 This installs the required assemblies, adds a few configuration entries in
