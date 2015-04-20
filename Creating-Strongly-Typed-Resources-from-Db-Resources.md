@@ -109,7 +109,12 @@ These can then be used in any ASP.NET application:
 <div class="statusbar"><%: WebApplication2.CommonWords.Ready %></div>
 ```
 
-Note that strongly typed resources from the database must be recreated whenever you add new resources to the database, so this is an ongoing process. Resources can be generated from the Web Resource Admin form using the *Create Class* option, or you can use the `StronglyTypeResources` class to generate the resources programmatically.
+## Strongly Typed Resource Generation
+Note that strongly typed resources from the database must be recreated whenever you add new resources to the database, so this is an ongoing process. Resources can be generated from the Web Resource Admin form using the *Create Class* option:
+
+![images/ClassExportDialog.png](Class Export Dialog)
+
+Alternately you can use the `StronglyTypeResources` class to generate the resources programmatically.
 
 ```c#
 // Callback method used from the Web Admin Form
