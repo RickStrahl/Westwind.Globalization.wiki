@@ -18,33 +18,78 @@ namespace WebApplication1
 {
     public class GeneratedResourceSettings
     {
-        // You can change the ResourceAccess Mode globally in Application_Start  
-        // AspNetResourceProvider, Project (MVC, Windows), Resx      
+        // You can change the ResourceAccess Mode globally in Application_Start        
         public static ResourceAccessMode ResourceAccessMode = ResourceAccessMode.AspNetResourceProvider;
     }
 
-	public class Commonwords
-	{
-		public static System.String Ready
-		{
-			get
-			{
-				if (GeneratedResourceSettings.ResourceAccessMode == ResourceAccessMode.AspNetResourceProvider)
-					return (System.String) HttpContext.GetGlobalResourceObject("Commonwords","Ready");
-				return DbRes.T("Ready","Commonwords");
-			}
-		}
+    public class Resources
+    {
+        // generated for Resx Compatibility - ResourceAcessMode.Resx
+        public static ResourceManager ResourceManager
+        {
+            get
+            {
+                if (object.ReferenceEquals(resourceMan, null))
+                {
+                    var temp = new ResourceManager("Westwind.Globalization.Sample.Properties.Resources", 
+                                                   typeof(Resources).Assembly);
+                    resourceMan = temp;
+                }
+                return resourceMan;
+            }
+        }
+        private static ResourceManager resourceMan = null;
 
-		public static System.String ThisIsALongLineOfText
-		{
-			get
-			{
-				if (GeneratedResourceSettings.ResourceAccessMode == ResourceAccessMode.AspNetResourceProvider)
-					return (System.String) HttpContext.GetGlobalResourceObject("Commonwords","This is a long line of text");
-				return DbRes.T("This is a long line of text","Commonwords");
-			}
-		}
-	}
+	    public static System.String NameIsRequired
+	    {
+		    get
+		    {
+			    return GeneratedResourceHelper.GetResourceString("Resources","NameIsRequired",
+                                            ResourceManager,
+                                            GeneratedResourceSettings.ResourceAccessMode);
+		    }
+	    }
+
+	    public static System.String Today
+	    {
+		    get
+		    {
+			    return GeneratedResourceHelper.GetResourceString("Resources",
+                                "Today",ResourceManager,
+                                GeneratedResourceSettings.ResourceAccessMode);
+		    }
+	    }
+
+	    public static System.String Yesterday
+	    {
+		    get
+		    {
+			    return GeneratedResourceHelper.GetResourceString("Resources",
+                                      "Yesterday",ResourceManager,
+                                       GeneratedResourceSettings.ResourceAccessMode);
+		    }
+	    }
+
+	    public static System.String AddressIsRequired
+	    {
+		    get
+		    {
+			    return GeneratedResourceHelper.GetResourceString("Resources",
+                                    "AddressIsRequired",ResourceManager,
+                                    GeneratedResourceSettings.ResourceAccessMode);
+		    }
+	    }
+
+	    public static System.Drawing.Bitmap FlagPng
+	    {
+		    get
+		    {
+			    return (System.Drawing.Bitmap) GeneratedResourceHelper.GetResourceObject("Resources",
+                                    "FlagPng",ResourceManager,
+                                    GeneratedResourceSettings.ResourceAccessMode);
+		    }
+	    }
+    }
 }
 ```
 
