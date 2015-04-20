@@ -1,8 +1,8 @@
-Westwind.Globalization supports resource editing on source HTML pages by providing optional links in these pages to link directly to the referenced resources in the Web based resource editor. Essentially resource icons are added to all HTML elements that include a `data-resource-id` element, which in turn highlights the specified element with a clickable icon, that when clicked opens the localization admin form with the specified resource highlighted:
+Westwind.Globalization supports resource editing on source HTML pages by providing optional links in these pages to link directly to the referenced resources in the Web based resource editor. Essentially resource icons are added to all HTML elements that include a `data-resource-id` element and a `data-resource-set` attribute on any parent element, which in turn highlights the specified element with a clickable icon, that when clicked opens the localization admin form with the specified resource highlighted:
 
 ![Resource Edit View adds clickable icons](images/ResourceEditingIcons.png)
 
-This is the Web Resource Editor with Resource Editing Links enabled (how meta of me, huh?). When you click any of the red flags, a new window opens with another copy of the Resource Editor (and no edit flags) pre-set on the selected resource if one is matched. In effect if you have the right markup in the page any HTML page can be made to link to the resource editor.
+This is the Web Resource Editor with Resource Editing Links enabled (how very meta of me, huh?). When you click any of the red flags, a new window opens with another copy of the Resource Editor (without edit flags) pre-set on the selected resource set and resource id if one is matched. If no match is found the Add Resource window is opened instead. In effect if you have the right markup in the page any HTML page can be made to link to the resource editor.
 
 ### Usage
 In order for elements in your Web Page to be linked for resource editing you need to mark them up with two supported attributes:
@@ -13,10 +13,11 @@ The specific resource id of the element to link to. This attribute needs to be a
 * **data-resource-set**<br/>
 The resource set that that the resource belongs to. This can be declared on the actual element or anywhere in the parent element hierarchy. The library searches up the tree to find the nearest data-resource-set attribute and uses its value. 
 
-In practice you typically declare the resource set at the `<body>` or some wrapper 'view-level' element and resource ids for each element to display. Here's what this might look like:
+In practice you typically declare the resource set at the `<body>` or some wrapper 'view-level' element and resource ids for each element to display. Here's what this might look like in an ASP.NET MVC based view:
 
 ```html
 <body data-resource-set="LocalizationForm">
+
    <div class="page-title" 
         data-resource-id="PageTitle">
      @DbRes.T("PageTitle")
@@ -27,7 +28,27 @@ In practice you typically declare the resource set at the `<body>` or some wrapp
 </body> 
 ```
 
+Clicking on any of these resource links causes a lookup for the *LocalizationForm* resource set and the *PageTitle* and *HelloWorld* resource ids respectively.
+
 > For [WebForms there's a special DbResourceControl](Interactive-Resource-Editing-with-WebForms.md) that automatically generates the resource link for most Web Controls so you don't have to explicitly set the attributes.
+
+#### Not dependent on ASP.NET Views
+Note, that the resource editing tags are not directly tied to ASP.NET resources. They are processed on the client side and generate links to the resource editor form, so they can be dropped onto **any** HTML elements.
+
+For example the Resource Editor Form doesn't use server side HTML at all but rather uses AngularJs for all of its UI generation. You can still use the `data-resource-id` and `data-resource-set` tags on the client side content:
+
+```html
+<div>
+    <p data-resource-id="CreateClassInfo">
+        {{::view.resources.CreateClassInfo}}
+    </p>
+    <p data-resource-id="CreateClassInfo2">
+        {{::view.resources.CreateClassInfo2}}
+    </p>                            
+</div>
+```
+
+In this example, the database resources are fed to JavaScript using [strongly typed resources from the JavaScriptResourceHandler](Creating-Strongly-Typed-Resources-from-Db-Resources) and it works just as well for these resources as long as the id's correlate to the database resource ids.
 
 ##### Enabling Resource Links
 
