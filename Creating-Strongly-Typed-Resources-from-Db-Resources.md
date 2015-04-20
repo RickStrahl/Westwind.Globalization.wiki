@@ -1,10 +1,10 @@
 The Web Resource Editor form allows you to create strongly typed resources
-for any global resources in your application. Basically it goes through all the 
-non-local resources in your file and creates strongly typed .NET classes in a file that
+for your database resources. The *Create Strongly Typed Classes* option goes through all the resources in your database table and creates strongly typed .NET classes in a file that
 is specified in the DbResourceProvider configuration settings by default.
 
-```
-stronglyTypedGlobalResource="~/Properties/Resources.cs,WebApplication1"
+```xml
+<add key="StronglyTypedGlobalResource" value="~/Properties/Resources.cs" />
+<add key="ResourceBaseNamespace" value="WebApplication1.Properties" />
 ```
 
 This can be overridden by the Class Export user interface which allows specifying these values to write out resources to any location and namespace:
@@ -21,7 +21,7 @@ Both `DbResourceManager` and `Resx` modes allow you use database resources in no
 Here's what a generated resource class look like. 
 
 ```C#
-namespace WebApplication1
+namespace WebApplication1.Properties
 {
     public static class GeneratedResourceSettings
     {
@@ -115,7 +115,7 @@ The strongly typed resources can then be used in any ASP.NET application:
 
 ### ASP.NET WebForms
 ```HTML
-<div class="statusbar"><%: WebApplication1.Resources.Today %></div>
+<div class="statusbar"><%: WebApplication1.Properties.Resources.Today %></div>
 ```
 
 ### Non Web Application
