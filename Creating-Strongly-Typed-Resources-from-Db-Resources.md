@@ -109,8 +109,33 @@ These can then be used in any ASP.NET application:
 <div class="statusbar"><%: WebApplication2.CommonWords.Ready %></div>
 ```
 
-Note that strongly typed resources must be recreated whenever you add new
-resources, so this is an ongoing process. As with the Resx Generator if
-you remove or rename a resource you may break your code. This is the 
-reason we use a single file, rather than a file per resource set to 
-keep the file management as simple as possible.
+Note that strongly typed resources from the database must be recreated whenever you add new resources to the database, so this is an ongoing process. Resources can be generated from the Web Resource Admin form using the *Create Class* option, or you can use the `StronglyTypeResources` class to generate the resources programmatically.
+
+```c#
+// Callback method used from the Web Admin Form
+[CallbackMethod]
+public bool CreateClass(string filename = null, string nameSpace = null)
+{
+    var config = DbResourceConfiguration.Current;
+
+    StronglyTypedResources strongTypes =
+        new StronglyTypedResources(Context.Request.PhysicalApplicationPath);
+
+    if (string.IsNullOrEmpty(filename))
+        filename = HttpContext.Current.Server.MapPath(config.StronglyTypedGlobalResource);
+
+    if (string.IsNullOrEmpty(nameSpace))
+        nameSpace = config.ResourceBaseNamespace;
+
+    // create all resources into this file and namespace
+    strongTypes.CreateClassFromAllDatabaseResources(nameSpace, filename);
+            
+    if (!string.IsNullOrEmpty(strongTypes.ErrorMessage))
+        throw new ApplicationException(WebUtils.GRes(STR_RESOURCESET, "StronglyTypedGlobalResourcesFailed"));
+
+    return true;
+}
+```
+
+As with the Resx Generator if you remove or rename a resource you may break your code. This is the 
+reason we use a single file, rather than a file per resource set to  keep the file management as simple as possible.
