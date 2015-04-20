@@ -222,4 +222,5 @@ Resource editing with linkable resources is very useful in dynamic applications 
 
 * **[Interactive Resource Editing with WebForms](Interactive-Resource-Editing-with-WebForms)**<br/>
 for more information on how you can automate generation of the data-resource-id tags without explicitly having to enter the attributes.
-* **[Server Side Resources for JavaScript with JavaScriptResourceHandler](Creating-Strongly-Typed-Resources-from-Db-Resources)
+* **[Server Side Resources for JavaScript with JavaScriptResourceHandler](Creating-Strongly-Typed-Resources-from-Db-Resources)**<br/>
+lets you use ASP.NET Resources in client side only JavaScript application by serving Server side resources as JavaScript resource objects to the client.
