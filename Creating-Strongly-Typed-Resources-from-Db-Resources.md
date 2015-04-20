@@ -9,15 +9,16 @@ stronglyTypedGlobalResource="~/Properties/Resources.cs,WebApplication1"
 
 This can be overridden by the Class Export user interface which allows specifying these values to write out resources to any location and namespace:
 
-
+![Class Export Dialog](images/ClassExportDialog.png)
 
 You specify the filename in your project and the namespace to generate it to. 
-The generated resources can use either the ASP.NET resource provider (which uses
-whatever provider is configured - Resx or DbResourceProvider) or the 
-DbResourceManager which only uses the DbResourceManager. Using the latter allows
-you to also generate resources for use in non-Web applications.
 
-Here's what generated resources look like:
+The generated resources can use either the ASP.NET resource provider (which uses
+whatever provider is configured, directly access the DbResourceManager, or good old Resx resources which is configurable with a global flag that can be set on application startup.  
+
+Both `DbResourceManager` and `Resx` modes allow you use database resources in non-Web applications. 
+
+Here's what a generated resource class look like. 
 
 ```C#
 namespace WebApplication1
@@ -103,24 +104,31 @@ namespace WebApplication1
 }
 ```
 
-These can then be used in any ASP.NET application:
+In a real application you will likely have many ResourceSets and thereform many resource classes, each class name reflecting the ResourceSet name. Since these files are generated and not meant to be modified, all the strongly typed resource classes are generated into a single file to keep project bloat to a minimum.
+
+The strongly typed resources can then be used in any ASP.NET application:
 
 ### ASP.NET MVC or WebPages
 ```HTML
-<div class="statusbar">@CommonWords.Ready</div>
+<div class="statusbar">@Resources.Today</div>
 ```
 
 ### ASP.NET WebForms
 ```HTML
-<div class="statusbar"><%: WebApplication2.CommonWords.Ready %></div>
+<div class="statusbar"><%: WebApplication1.Resources.Today %></div>
+```
+
+### Non Web Application
+```c#
+string today = Resources.Today
 ```
 
 ## Strongly Typed Resource Generation
-Note that strongly typed resources from the database must be recreated whenever you add new resources to the database, so this is an ongoing process. Resources can be generated from the Web Resource Admin form using the *Create Class* option:
+If you use strongly typed resources from the database, you have to recreat the resources whenever you add new resources to the database, so this is an ongoing process. 
 
-![Class Export Dialog](images/ClassExportDialog.png)
+Resources can be generated from the Web Resource Admin form using the *Create Class* option that pops up the Create Strongly Typed Classes dialog shown earlier.
 
-Alternately you can use the `StronglyTypeResources` class to generate the resources programmatically.
+Alternately you can use the `StronglyTypeResources` class to generate the resources programmatically. The following is the code that is used to create the resources from the Web interface:
 
 ```C#
 // Callback method used from the Web Admin Form
@@ -148,4 +156,4 @@ public bool CreateClass(string filename = null, string nameSpace = null)
 }
 ```
 
-As with the Resx Generator if you remove or rename a resource you may break your code. This is the reason we also use a single file, rather than a file per resource set to  keep the file management as simple as possible.
+As with the Resx Generator in Visual Studio, if you remove or rename a resource you may break your code. So you should frequently regenerate your strongly typed classes to see compilation errors as soon as possible.
