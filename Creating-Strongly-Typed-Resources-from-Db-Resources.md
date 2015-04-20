@@ -1,11 +1,16 @@
 The Web Resource Editor form allows you to create strongly typed resources
-for any global resources in your application. Basically it'll go through all the 
-non-local resources in your file and create strongly type .NET classes in a file that
-is specified in the DbResourceProvider configuration settings.
+for any global resources in your application. Basically it goes through all the 
+non-local resources in your file and creates strongly typed .NET classes in a file that
+is specified in the DbResourceProvider configuration settings by default.
 
 ```
 stronglyTypedGlobalResource="~/Properties/Resources.cs,WebApplication1"
 ```
+
+This can be overridden by the Class Export user interface which allows specifying these values to write out resources to any location and namespace:
+
+
+
 You specify the filename in your project and the namespace to generate it to. 
 The generated resources can use either the ASP.NET resource provider (which uses
 whatever provider is configured - Resx or DbResourceProvider) or the 
@@ -13,6 +18,7 @@ DbResourceManager which only uses the DbResourceManager. Using the latter allows
 you to also generate resources for use in non-Web applications.
 
 Here's what generated resources look like:
+
 ```C#
 namespace WebApplication1
 {
@@ -112,11 +118,11 @@ These can then be used in any ASP.NET application:
 ## Strongly Typed Resource Generation
 Note that strongly typed resources from the database must be recreated whenever you add new resources to the database, so this is an ongoing process. Resources can be generated from the Web Resource Admin form using the *Create Class* option:
 
-![images/ClassExportDialog.png](Class Export Dialog)
+![Class Export Dialog](images/ClassExportDialog.png)
 
 Alternately you can use the `StronglyTypeResources` class to generate the resources programmatically.
 
-```c#
+```C#
 // Callback method used from the Web Admin Form
 [CallbackMethod]
 public bool CreateClass(string filename = null, string nameSpace = null)
@@ -142,5 +148,4 @@ public bool CreateClass(string filename = null, string nameSpace = null)
 }
 ```
 
-As with the Resx Generator if you remove or rename a resource you may break your code. This is the 
-reason we use a single file, rather than a file per resource set to  keep the file management as simple as possible.
+As with the Resx Generator if you remove or rename a resource you may break your code. This is the reason we also use a single file, rather than a file per resource set to  keep the file management as simple as possible.
