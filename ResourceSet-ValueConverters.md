@@ -1,6 +1,13 @@
-The database resource table contains a ValueType field that allows you to specify a value type. The default value types are text, binary and markdown, but they are represented as integer values. You can easily add your own ValueTypes. 
+Using ResourceSet ValueConverters allows you to transform resource values just before they are written into a ResourceSet for serving as a resource by a ResourceManager, ResourceProvider, DbRes or strongly typed resources. Transformations allow you to enter resource text in an encoded format that can then be turned into a final format for serving the data in your application. An example of a converter is a Markdown converter that allows you to enter text as markdown, but converts the final resource text to HTML that can be embedded into the document. 
 
-ResourceSetValueConverters can act on these value types by transforming the resource value just before the resource value is written into a ResourceSet for serving by a ResourceManager, ResourceProvider, DbRes, or Strongly Typed Resources. In effect you can use a ResourceSetResourceConverter to transform content prior to writing it into the Resource dictionary. 
+This feature allows for opportunities beyond localization as it offers an easy way to add dynamic content to a site.
+
+### How it works
+The database resource table contains a ValueType field that allows you to specify a value type. The default value types are text (0), binary (1) and markdown (2), but they are represented as integer values and you can easily add your own values to represent data as a different value type. 
+
+To transform a ValueType you can use an `IResourceSetValueConverter` implementation that can act on these value types by transforming the resource value, just before the resource value is written into a ResourceSet for serving by a ResourceManager, ResourceProvider, DbRes, or Strongly Typed Resources. 
+
+In effect you can use a ResourceSetResourceConverter to transform content prior to writing it into the Resource dictionary. 
 
 ### MarkDownResourceSetValueConverter - an Example
 An example of a built in ResourceSetValueConverter is the MarkDownResourceSetConverter, which allows you to enter Markdown text for a resource value and have it automatically converted into HTML.
