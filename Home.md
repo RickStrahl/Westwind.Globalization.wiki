@@ -9,5 +9,7 @@ Welcome [Westwind.Globalization](../) Documentation
 * [Creating Strongly Typed Resources from Db Resources](Creating-Strongly-Typed-Resources-from-Db-Resources)
 * [Interactive Resource Editing on Source Pages](Interactive-Resource-Editing)
 * [Interactive Resource Editing with WebForms](Interactive-Resource-Editing-with-WebForms)
+* [Using ResourceSet ValueConverters to transform Resource Values](ResourceSetValueConverters.md)
+* [Using MarkDown for Resource Values](MarkDownForResourceValues.md)
 
 ### FAQ
