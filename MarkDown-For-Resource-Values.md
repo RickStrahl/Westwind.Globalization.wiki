@@ -21,3 +21,8 @@ Markdown conversion is not applied in any of the API methods that return full Re
 ### Setting the ValueType
 You can set the ValueType as part of the ResourceItem record when saving through the DbResourceDataManager API, or through the Web interface which provides a Value Type option as part of the resource editor form:
 
+----
+
+#### See Also: 
+
+* [Creating your own ResourceSet Value Converters](ResourceSet-ValueConverters)  
