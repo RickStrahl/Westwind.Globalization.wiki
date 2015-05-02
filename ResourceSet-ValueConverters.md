@@ -1,6 +1,6 @@
 Using ResourceSet ValueConverters allows you to transform resource values just before they are written into a ResourceSet for serving as a resource by a ResourceManager, ResourceProvider, DbRes or strongly typed resources. Transformations allow you to enter resource text in an encoded format that can then be turned into a final format for serving the data in your application. An example of a converter is a Markdown converter that allows you to enter text as markdown, but converts the final resource text to HTML that can be embedded into the document. 
 
-This feature allows for opportunities beyond localization as it offers an easy way to add dynamic content to a site.
+This feature allows for opportunities beyond localization as it offers an easy way to add dynamic content to a site. For example, the MarkdownResourceSetValueConverter can be used to manage content served from a database as a simplistic CMS system.
 
 ### How it works
 The database resource table contains a `ValueType` field that allows you to specify a numeric value type. The default value types are text (0), binary (1) and markdown (2), but they are represented as integer values and you can easily add your own values to represent data as a different value type. Currently only the markdown value type has a default action hooked up to it. Both text and binary are left as is.
