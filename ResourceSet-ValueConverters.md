@@ -3,11 +3,11 @@ Using ResourceSet ValueConverters allows you to transform resource values just b
 This feature allows for opportunities beyond localization as it offers an easy way to add dynamic content to a site.
 
 ### How it works
-The database resource table contains a ValueType field that allows you to specify a value type. The default value types are text (0), binary (1) and markdown (2), but they are represented as integer values and you can easily add your own values to represent data as a different value type. 
+The database resource table contains a `ValueType` field that allows you to specify a numeric value type. The default value types are text (0), binary (1) and markdown (2), but they are represented as integer values and you can easily add your own values to represent data as a different value type. Currently only the markdown value type has a default action hooked up to it. Both text and binary are left as is.
 
 To transform a ValueType you can use an `IResourceSetValueConverter` implementation that can act on these value types by transforming the resource value, just before the resource value is written into a ResourceSet for serving by a ResourceManager, ResourceProvider, DbRes, or Strongly Typed Resources. 
 
-In effect you can use a ResourceSetResourceConverter to transform content prior to writing it into the Resource dictionary. 
+The idea is that you can plug in custom converters of your own that let you transform the entered resource content and turn it into some other format/text that is then stored in the ResourceSet resource dictionary that .NET uses to serve the resources to your application.
 
 ### MarkDownResourceSetValueConverter - an Example
 An example of a built in ResourceSetValueConverter is the MarkDownResourceSetConverter, which allows you to enter Markdown text for a resource value and have it automatically converted into HTML.
