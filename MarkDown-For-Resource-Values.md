@@ -8,7 +8,7 @@ You can set the `ValueType` explicitly in the raw database, via the API, or more
 
 This opens up a number of scenarios that go beyond localization. You can use Westwind.Globalization as a simplistic CMS where content is stored in a database, and use Markdown to provide some minimal formatting for content including the ability to edit that content using the Web Resource Editor.
 
-### Where is Markdown applied
+### Where is Markdown applied?
 Markdown conversion - as are all value conversions - is applied only in a couple of very specific but significant situations.
 
 ##### ResourceSet Generation
