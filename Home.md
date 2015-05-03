@@ -10,6 +10,6 @@ Welcome [Westwind.Globalization](../) Documentation
 * [Interactive Resource Editing on Source Pages](Interactive-Resource-Editing)
 * [Interactive Resource Editing with WebForms](Interactive-Resource-Editing-with-WebForms)
 * [Using ResourceSet ValueConverters to transform Resource Values](ResourceSet-ValueConverters)
-* [Using MarkDown for Resource Values](MarkDown-For-Resource-Values)
+* [Using Markdown for Resource Values](Markdown-For-Resource-Values)
 
 ### FAQ
