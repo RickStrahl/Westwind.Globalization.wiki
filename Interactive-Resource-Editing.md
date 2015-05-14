@@ -11,13 +11,13 @@ Resource editing is enabled with the following steps:
 
 * Add the required JavaScript references to your page
 * Add CSS to provide the Resource Link display
-* Enable Resource Editing by calling showResourceIcons
+* Enable Resource Editing by calling `showResourceIcons()`
 * Mark up elements to edit with `data-resource-id` and `data-resource-set`
 
-The idea is that you markup any elements you want to edit with the `data-resource-id` attribute. The showResourceIcons() function when called, then finds each of these marked up elements and renders clickable resource icon using client side script code. The entire process is controlled from the client side, so this works both in ASP.NET Pages/Views as well as plain HTML pages or pure client side applications.
+The idea is that you markup any elements you want to edit with the `data-resource-id` attribute. The `showResourceIcons()` function when called, then finds each of these marked up elements and renders clickable resource icons using client side script code. The entire process is controlled from the client side, so this works both in ASP.NET Pages/Views as well as plain HTML pages or pure client side SPA style applications.
 
 ### Add Scripts to your Page
-First you need to add jQuery and the wwResourceEditor.js scripts to your page:
+First you need to add jQuery and the wwResourceEditor.js scripts to any page where you want to edit resources (or in a Layout/Master page if you want this on all pages):
 
 ```html
 <script src="LocalizationAdmin/bower_components/jquery/dist/jquery.min.js"></script>
@@ -30,7 +30,7 @@ Then add the actual *ww.resourceEditor.js* script:
 ```
 
 ### Add Resource Link CSS
-The resource links depend on some CSS to render the highlight icon into the page. The icons are rendered ontop of existing controls using absolute positioning. By default a FontAwesome flag symbol is used for the icon, but you can change that to any character by modifying the CSS (see comments in CSS). 
+The resource links depend on CSS to render the highlight icon into the page. The icons are rendered ontop of existing controls using absolute positioning. By default a FontAwesome flag symbol is used for the icon, but you can change that to any character by modifying the CSS (see comments in CSS). 
 
 ```html
 <!-- optional - if you don't use change the CSS to display plain character -->
@@ -130,7 +130,7 @@ Clicking on any of these resource links causes a lookup for the *LocalizationFor
 #### It also works with pure HTML and SPA Content
 The resource editing tags are pure client side HTML attributes driven through JavaScript code. The resource editing features are not tied to any ASP.NET server side code. 
 
-For example the Resource Editor Form in the screen shot is a SPA application that runs of an Index.html page and uses AngularJs for all of its UI generation. All resources are embedded into the page using the [JavaScript Resource Handler](JavaScript-Resource-Handler---Serve-JavaScript-Resources-from-the-Server) which serves JavaScript resources to the client. 
+For example the Resource Editor Form in the screen shot is a SPA application that runs of an Index.html page and uses AngularJs for all of its UI. All resources are embedded into the page using the [JavaScript Resource Handler](JavaScript-Resource-Handler---Serve-JavaScript-Resources-from-the-Server) which serves JavaScript resources from the ASP.NET server to the client. 
 
 You can still use the `data-resource-id` and `data-resource-set` tags on the client side content:
 
@@ -201,7 +201,7 @@ Again notice the `data-resource-id` attributes in both of the elements. Note tha
 
 
 ### What gets generated
-Behind the scenes this library runs through the document and essentially injects DOM elements into the page that represent the icons. The icons are overlaid ontop of the existing DOM element as a small semi-transparent icon that is clickable.
+Behind the scenes the client-side library runs through the document and essentially injects DOM elements into the page that represent the icons. The icons are overlaid ontop of the existing DOM element as a small semi-transparent icon that is clickable.
 
 The actual rendered runtime HTML for one of the icons and it's host element looks like this:
 ```html
