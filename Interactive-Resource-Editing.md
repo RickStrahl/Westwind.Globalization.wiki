@@ -2,7 +2,9 @@ Westwind.Globalization supports resource editing on source HTML pages by providi
 
 ![Resource Edit View adds clickable icons](images/ResourceEditingIcons.png)
 
-This is the Web Resource Editor with Resource Editing Links enabled (how very meta of me, huh?). When you click any of the red flags, a new window opens with another copy of the Resource Editor (without edit flags) pre-set on the selected resource set and resource id if one is matched. If no match is found the Add Resource window is opened instead. In effect if you have the right markup in the page any HTML page can be made to link to the resource editor.
+In this screen shot the Web application has resource editing enabled which is indicated by the clickable red flags. When a flag is clicked, the resource editor form is popped up with the relevant topic pre-selected.
+
+If no match is found the Add Resource window is opened instead so you can add a new resource immediately. This makes for a very productive enter/edit cycle for resources.
 
 > **Note**: Resource editing can also be extremely useful for CMS like features where content can be dynamically edited and updated, especially when coupled with the [MarkDown support in this library](MarkDown-For-Resource-Values).
 
