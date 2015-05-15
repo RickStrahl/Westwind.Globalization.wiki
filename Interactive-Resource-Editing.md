@@ -72,7 +72,7 @@ To activate resource editing call the `showResourceIcons()` function along with 
 ww.resourceEditor.showResourceIcons({ 
    adminUrl: "./LocalizationAdmin/",  // default
    // this causes a popup window. Use "" to show as tabbed view
-   editorWindowOptions:  "height=600, width=900, left=30, top=30",
+   editorWindowOpenOptions: "height=600, width=900, left=30, top=30",
    editorWindowName: "_localization-resource-editor" // default
 });
 ```
@@ -90,7 +90,10 @@ A common way you handle activation is based on a toggle button which looks like 
     $("#btnEditResources").click(function() {
         toggleEditMode = !toggleResourceEditMode; 
         if(toggleResourceEditMode)
-            ww.resourceEditor.showResourceIcons({ adminUrl: "./localizationAdmin/" });
+            ww.resourceEditor.showResourceIcons({ 
+                adminUrl: "./localizationAdmin/" 
+                editorWindowOpenOptions: "height=600, width=900, left=30, top=30",
+            });
         else
             ww.resourceEditor.removeResourceIcons();
     });
