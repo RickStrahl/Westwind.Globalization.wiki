@@ -1,10 +1,10 @@
-Westwind.Globalization supports resource editing on source HTML pages by providing optional links in these pages to link directly to the referenced resources in the Web based resource editor. Essentially resource icons are added to all HTML elements that include a `data-resource-id` element and a `data-resource-set` attribute on any parent element, which in turn highlights the specified element with a clickable icon, that when clicked opens the localization admin form with the specified resource highlighted:
+Westwind.Globalization supports resource editing on source HTML pages by letting provide optional links in these pages that point back directly to the referenced resources in the Web Resource Editor. Resource icons are added to all HTML elements that include a `data-resource-id` element and a `data-resource-set` attribute on any parent element, which in turn highlights the specified element with a clickable icon, that when clicked opens the localization admin form with the specified resource highlighted:
 
 ![Resource Edit View adds clickable icons](images/ResourceEditingIcons.png)
 
 In this screen shot the Web application has resource editing enabled which is indicated by the clickable red flags. When a flag is clicked, the resource editor form is popped up with the relevant topic pre-selected.
 
-If no match is found the Add Resource window is opened instead so you can add a new resource immediately. This makes for a very productive enter/edit cycle for resources.
+If no resource is matched the **Add Resource** form is opened instead, so you can add a new resource immediately. This makes for a very productive enter/edit cycle for resources.
 
 > **Note**: Resource editing can also be extremely useful for CMS like features where content can be dynamically edited and updated, especially when coupled with the [MarkDown support in this library](MarkDown-For-Resource-Values).
 
@@ -62,6 +62,30 @@ The resource links depend on CSS to render the highlight icon into the page. The
     font-size: 9pt;              
     color: red;                      
 }
+
+/* optional edit button/icon on bottom right of page */
+.resource-editor-button {   
+    z-index: 999999;
+    color: white;        
+    background-color: DarkGreen;
+    opacity: 0.35;     
+    position: fixed;
+    bottom: 10px;
+    right: 20px;
+    padding: 7px 9px 5px 10px;        
+    border-radius: 50%;
+}
+.resource-editor-button.off {
+    background-color: #b64545;
+}
+.resource-editor-button:before{
+    font-family: fontawesome;
+    content: "\f024"; /* flag */
+    font-size: 14pt;
+}
+.resource-editor-button:hover {
+    opacity: 0.65;
+}
 </style>
 ```
 
@@ -102,16 +126,29 @@ A common way you handle activation is based on a toggle button which looks like 
 </script>
 ```
 
-### Markup Elements that can be Edited
-In order for elements in your Web Page to be linked for resource editing you need to mark them up with two supported attributes:
+There's also a custom resource editor icon that you can add to any page that can provide automatic toggling. It looks like this:
+
+![](images/ResourceEditButton.gif)
+
+To use this button simply use:
+
+```javascript
+ww.resourceEditor.showEditButton({
+    adminUrl: "./localizationAdmin/"
+});
+```
+The same options as `showResourceIcons()` can be passed.
+
+### Mark up Editable Resource Elements
+In order for elements in your Web Page to be linked for resource editing  you need to mark them up with two supported attributes:
 
 * **data-resource-id**<br/>
-The specific resource id of the element to link to. This attribute needs to be attached to any element that is associated with the resource.
+The resource id to link to. This attribute needs to be attached to any element or container of an element that is associated with the resource. Doesn't have to be on the actual localized element - use any element that logically makes sense for editing. Required.
 
 * **data-resource-set**<br/>
-The resource set that that the resource belongs to. This can be declared on the actual element or anywhere in the parent element hierarchy. The library searches up the tree to find the nearest data-resource-set attribute and uses its value. 
+The ResourceSet that that the resource belongs to. This can be declared on the same element as the ResourceId or anywhere in the parent element hierarchy. The library searches up the tree to find the nearest data-resource-set attribute and uses its value.  
 
-In practice you typically declare `data-resource-set` at the `<body>` or some wrapper 'view-level' element and `data-resource-id` on each element to display the icon on. 
+In practice you typically declare `data-resource-set` at the `<body>` or some wrapper 'view-level' element and `data-resource-id` on each element to display the icon on. You only override data-resource-set in specific cases where you are referencing an non-local resource set. 
 
 Here's what this might look like in an ASP.NET MVC based view using both DbRes.T() or strongly typed resources if you've exported them:
 
@@ -132,7 +169,7 @@ Clicking on any of these resource links causes a lookup for the *LocalizationFor
 
 > For [WebForms there's a special DbResourceControl](Interactive-Resource-Editing-with-WebForms.md) that automatically generates the resource link for most Web Controls so you don't have to explicitly set the attributes.
 
-#### It also works with pure HTML and SPA Content
+#### Works with pure HTML and SPA Content
 The resource editing tags are pure client side HTML attributes driven through JavaScript code. The resource editing features are not tied to any ASP.NET server side code. 
 
 For example the Resource Editor Form in the screen shot is a SPA application that runs of an Index.html page and uses AngularJs for all of its UI. All resources are embedded into the page using the [JavaScript Resource Handler](JavaScript-Resource-Handler---Serve-JavaScript-Resources-from-the-Server) which serves JavaScript resources from the ASP.NET server to the client. 
@@ -261,7 +298,22 @@ For example in a Razor view you might want to do:
 }    
 ```
 
+
+
 And then in your template where you load the script and startup code:
+
+Using the Resource Edit Button:
+
+```html
+@if (allowResourceEditing)
+{
+<script src="~/localizationAdmin/scripts/ww.resourceEditor.js"></script>
+<script>
+    ww.resourceEditor.showEditButton({ adminUrl: "./localizationAdmin/" });
+</script>
+}
+```
+or you can manually hook up the edit functionality in your own UI:
 
 ```html
 @if (allowResourceEditing)
@@ -282,6 +334,12 @@ And then in your template where you load the script and startup code:
 
 This avoids loading the library when the user isn't authorized to access the resource editing features in the first place.  
 
+## Resource Editing for CSM-like Features
+The ability to embed resource editing links into a page allow for basic CMS like features. It's very easy to use this functionality for creating user editable content in a Web site both for localization and even for non-localization content. 
+
+Especially combined with the [Markdown Feature](MarkDown-For-Resource-Values) for content, you can easily create editable content areas that are easy to edit by administrative users at runtime. 
+
+If your content editing needs are simple this globalization library makes it easy to add editable content to any ASP.NET Web application. 
 
 ## Summary
 Resource editing with linkable resources is very useful in dynamic applications that allow editing of content for localization (as well as basic content editing). With the MarkDown support for resources this too can be extremely useful for CMS like features in applications where you want to allow editing of content even if it isn't localizable. 
