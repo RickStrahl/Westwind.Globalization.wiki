@@ -1,10 +1,8 @@
-Westwind.Globalization supports resource editing on source HTML pages by letting provide optional links in these pages that point back directly to the referenced resources in the Web Resource Editor. Resource icons are added to all HTML elements that include a `data-resource-id` element and a `data-resource-set` attribute on any parent element, which in turn highlights the specified element with a clickable icon, that when clicked opens the localization admin form with the specified resource highlighted:
+Westwind.Globalization supports resource editing on source HTML pages allowing optional links that point back directly to the referenced resources in the Web Resource Editor. Resource icons are added to all HTML elements that include a `data-resource-id` element and a `data-resource-set` attribute on any parent element, which in turn highlights the specified element with a clickable icon. Click the icon and you're whisked over to Web Resource Editor with the resource selected for editing.
 
-![Resource Edit View adds clickable icons](images/ResourceEditingIcons.png)
+![Resource Edit View adds clickable icons](images/ResourceEditing.gif)
 
-In this screen shot the Web application has resource editing enabled which is indicated by the clickable red flags. When a flag is clicked, the resource editor form is popped up with the relevant topic pre-selected.
-
-If no resource is matched the **Add Resource** form is opened instead, so you can add a new resource immediately. This makes for a very productive enter/edit cycle for resources.
+The form above demonstrates the process. You enable resource editing on a form using either your own code, or our helper button/icon that you can add to any page. Once resource editing is enabled the little resource icon pop up next to any element that has a `data-resource-id` attribute associated with it. When one of the icons is clicked, the resource editor form is popped up with the relevant resource pre-selected. If the topic doesn't exist a new resource form lets you create  new resource on the spot. 
 
 > **Note**: Resource editing can also be extremely useful for CMS like features where content can be dynamically edited and updated, especially when coupled with the [MarkDown support in this library](MarkDown-For-Resource-Values).
 
