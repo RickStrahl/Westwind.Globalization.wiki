@@ -16,7 +16,7 @@ Resource editing is enabled with the following steps:
 * Enable Resource Editing by calling `showResourceIcons()`
 * Mark up elements to edit with `data-resource-id` and `data-resource-set`
 
-The idea is that you markup any elements you want to edit with the `data-resource-id` attribute. The `showResourceIcons()` function when called, then finds each of these marked up elements and renders clickable resource icons using client side script code. The entire process is controlled from the client side, so this works both in ASP.NET Pages/Views as well as plain HTML pages or pure client side SPA style applications.
+The idea is that you can markup any elements you want to edit with the `data-resource-id` attribute. The `showResourceIcons()` function then finds each of these marked up elements and injects clickable resource icons, using JavaScript code. The entire process is controlled from the client side, so it works both in ASP.NET Pages/Views, in plain HTML pages or pure client side SPA style applications.
 
 ### Add Scripts to your Page
 First you need to add jQuery and the wwResourceEditor.js scripts to any page where you want to edit resources (or in a Layout/Master page if you want this on all pages):
@@ -24,15 +24,14 @@ First you need to add jQuery and the wwResourceEditor.js scripts to any page whe
 ```html
 <script src="LocalizationAdmin/bower_components/jquery/dist/jquery.min.js"></script>
 ```
-
-Then add the actual *ww.resourceEditor.js* script:
+Then add the actual `ww.resourceEditor.js` script:
 
 ```html
 <script src="localizationAdmin/scripts/ww.resourceEditor.js"></script>
 ```
 
 ### Add Resource Link CSS
-The resource links depend on CSS to render the highlight icon into the page. The icons are rendered ontop of existing controls using absolute positioning. By default a FontAwesome flag symbol is used for the icon, but you can change that to any character by modifying the CSS (see comments in CSS). 
+Resource links depend on CSS to render the highlight icons. The icons are rendered on top of existing controls using absolute positioning. By default a [FontAwesome](http://fontawesome.io/) flag symbol is used for the icon, but you can change that to any character by modifying the CSS (see comments in CSS). The CSS also contains styling for an optional resource edit button that can be embedded into the page to toggle the resource edit mode.  
 
 ```html
 <!-- optional - if you don't use change the CSS to display plain character -->
@@ -126,21 +125,25 @@ A common way you handle activation is based on a toggle button which looks like 
 </script>
 ```
 
-There's also a custom resource editor icon that you can add to any page that can provide automatic toggling. It looks like this:
+### Resource Editing Toggle Button 
+
+There's also a custom resource editor icon that you can add to any page that can provide automatic toggling of the resource edit mode. It looks like this:
 
 ![](images/ResourceEditButton.gif)
 
-To use this button simply use:
+To use this icon in your page simply use:
 
-```javascript
-ww.resourceEditor.showEditButton({
-    adminUrl: "./localizationAdmin/"
-});
+```html
+<script>
+    ww.resourceEditor.showEditButton({
+        adminUrl: "./localizationAdmin/"
+    });
+</script>
 ```
-The same options as `showResourceIcons()` can be passed.
+The same options as `showResourceIcons()` can be passed as parameter.
 
 ### Mark up Editable Resource Elements
-In order for elements in your Web Page to be linked for resource editing  you need to mark them up with two supported attributes:
+In order for elements in your Web Page to be linked for resource editing you can mark them up with two supported attributes:
 
 * **data-resource-id**<br/>
 The resource id to link to. This attribute needs to be attached to any element or container of an element that is associated with the resource. Doesn't have to be on the actual localized element - use any element that logically makes sense for editing. Required.
@@ -148,7 +151,7 @@ The resource id to link to. This attribute needs to be attached to any element o
 * **data-resource-set**<br/>
 The ResourceSet that that the resource belongs to. This can be declared on the same element as the ResourceId or anywhere in the parent element hierarchy. The library searches up the tree to find the nearest data-resource-set attribute and uses its value.  
 
-In practice you typically declare `data-resource-set` at the `<body>` or some wrapper 'view-level' element and `data-resource-id` on each element to display the icon on. You only override data-resource-set in specific cases where you are referencing an non-local resource set. 
+In practice you typically declare `data-resource-set` at the `<body>` or some other  'view-level' element, and `data-resource-id` on each element to display the icon on. You only override `data-resource-set` in specific cases where you are referencing an non-local resource set. 
 
 Here's what this might look like in an ASP.NET MVC based view using both DbRes.T() or strongly typed resources if you've exported them:
 
@@ -183,7 +186,9 @@ You can still use the `data-resource-id` and `data-resource-set` tags on the cli
     </p>
     <p data-resource-id="CreateClassInfo2">
         {{::view.resources.CreateClassInfo2}}
-    </p>                            
+    </p> 
+    <button id="btnGo" ng-click="view.GoHome()" 
+            data-resource-id="btnGo">Go Home</button>                           
 </div>
 ```
 
