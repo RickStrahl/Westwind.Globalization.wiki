@@ -1,6 +1,6 @@
 You can use Markdown text for resource values when you create database resources that are retrieved using the database resource managers or providers. 
 
-By setting the `ValueType` of the resource record to 2 the value is assumed to be using Markdown text, which causes the content to be run through a Markdown parser (CommonMark.NET). This allows you to use rich HTML content for content.
+By setting the `ValueType` of the resource record to 2 the value is assumed to be using Markdown text, which causes the content to be run through a Markdown parser ([CommonMark.NET](https://github.com/Knagis/CommonMark.NET)). This allows you to use rich HTML content for content.
 
 You can set the `ValueType` explicitly in the raw database, via the API, or more commonly through the Web editing interface. The Edit Resource form contains a *Type* dropdown that allows you set the ValueType:
 
