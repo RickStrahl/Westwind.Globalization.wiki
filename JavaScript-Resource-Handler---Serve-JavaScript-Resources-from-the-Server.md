@@ -12,7 +12,7 @@ To configure the Resource Handler it has to be registered in web.config as follo
     <add name="JavaScriptResourceHandler"
         verb="GET"
         path="JavascriptResourceHandler.axd"
-        type="Westwind.Globalization.JavaScriptResourceHandler,Westwind.Globalization" />
+        type="Westwind.Globalization.JavaScriptResourceHandler,Westwind.Globalization.Web" />
 </handlers>
 </system.webServer>
 </configuration>
