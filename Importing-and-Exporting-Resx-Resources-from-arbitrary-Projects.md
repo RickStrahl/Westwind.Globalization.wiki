@@ -53,7 +53,7 @@ If you now open your folder you'll find the following files:
 
 ![](images/ResxFinalFiles.png)
 
-Notice that there's now a `Resources.de.resx` file as well as an updated `Resource.Designer.cs` file that reflects any added or removed resources.
+Notice that there's now a `Resources.de.resx` file as well as an updated `Resource.Designer.cs` file that reflects any added or removed resources. Note that when using standard Resx designer.cs exports you are not depending on any of the Westwind.Globalization runtime libaries - there are no dependencies to use your Resx files.
 
 Voila - you've just imported, edited and re-exported external resources using the West Wind Globalization text editor.
 
