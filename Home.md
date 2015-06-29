@@ -13,3 +13,4 @@ Welcome [Westwind.Globalization](../) Documentation
 * [Using Markdown for Resource Values](Markdown-For-Resource-Values)
 
 ### FAQ
+* [Importing and Exporting Resx Resources from arbitrary Projects](Importing-and-Exporting-Resx-Resources-from-arbitrary-Projects)
