@@ -11,7 +11,7 @@ Welcome [Westwind.Globalization](../) Documentation
 * [Interactive Resource Editing with WebForms](Interactive-Resource-Editing-with-WebForms)
 * [Using ResourceSet ValueConverters to transform Resource Values](ResourceSet-ValueConverters)
 * [Using Markdown for Resource Values](Markdown-For-Resource-Values)
-* [Setting up Translation Services](Setting-up-Tranlsation-Services)
+* [Setting up Translation Services](Setting-up-Translsation-Services)
 
 ### FAQ
 * [Importing and Exporting Resx Resources from arbitrary Projects](Importing-and-Exporting-Resx-Resources-from-arbitrary-Projects)
