@@ -1,4 +1,4 @@
-ASP.NET and Entity Framework support model validation and you can also use the database provider to localize these validation messages. To do so **you have to generate strongly typed resources** or export to Resx and then enable strong resource typing. Model validation works of object properties so in order to use it a type has to exist.
+ASP.NET and Entity Framework support model validation and you can also use the database provider to localize these validation messages. To do so [**you have to generate strongly typed resources**](Creating-Strongly-Typed-Resources-from-Db-Resources) or export to Resx and then enable strong resource typing. Model validation works of object properties so in order to use it a type has to exist.
 
 To do this:
 
