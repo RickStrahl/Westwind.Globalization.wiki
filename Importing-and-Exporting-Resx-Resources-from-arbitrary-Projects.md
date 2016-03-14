@@ -1,5 +1,7 @@
 Using the Web Resource Editor it's possible to import resources from an arbitrary project on your local-machine (local to the Web Server running the Editor), edit them in the interactive resource editor and then export them back out to Resx files.
 
+You can do this without requiring any Westwind.Globalization runtime requirements as you are simply using the Web Resource Editor for editing your external resources. The Resx files and strongly typed resources exported after editing are the same as standard .NET Resx resources and so there are no extra dependencies.
+
 This is a very effective way to edit resources interactively and work with resources from any type of projects including Class Libraries and even Desktop Windows applications that use Resx resources.
 
 ### Steps
@@ -9,7 +11,7 @@ This is a very effective way to edit resources interactively and work with resou
 * Open resources in Visual Studio to enable strongly typed resource generation
 
 ### Importing Resources
-Using the Web Resource Editor it's possible to import arbitrary resources into a project. If you run on localhost on your development machine you can for example import resx files from any location on the machine by specifying the path in the import dialog.
+Using the Web Resource Editor it's possible to import arbitrary resources into a project. If you run on localhost on your development machine you can for example import resx files from any location on the machine by specifying the path in the import dialog. 
 
 > If you are importing resources from an 'external' project it's probably a good idea to set up a separte table or database to hold those new resources in order not to conflict with existing resource names. Most class libraries use a **Resources** Resx file name and you don't want to overlap. The simplest way to do this is change the TableName in your Localization database to a new name, then open the editor and `Create Database`.
 > 
