@@ -33,7 +33,7 @@ Resource links depend on CSS to render the highlight icons. The icons are render
 
 ```html
 <!-- optional - if you don't use change the CSS to display plain character -->
-<link href="./LocalizationAdmin/bower_components/fontawesome/css/font-awesome.min.css"
+<link href="./LocalizationAdmin/bower_components/font-awesome/css/font-awesome.min.css"
       rel="stylesheet"/>
 
 <style>            
