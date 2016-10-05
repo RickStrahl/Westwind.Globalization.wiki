@@ -43,7 +43,7 @@ Resource links depend on CSS to render the highlight icons. The icons are render
     height: 13px;
     width: 13px;     
     text-decoration: none;
-    zIndex: 999999;                 
+    z-Index: 999999;                 
     margin: -14px 0 0 -2px;
     cursor: pointer; 
     opacity: 0.45;                                   
